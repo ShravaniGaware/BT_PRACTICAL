@@ -1,0 +1,46 @@
+pragma solidity ^0.5.0;
+
+contract StudentData {
+    
+    // 🧾 Structure to store student details
+    struct Student {
+        uint id;
+        string name;
+    }
+
+    // Array of Students
+    Student[] public students;
+    uint public nextId = 0;
+
+    // CREATE - Add new student record
+    function create(string memory name) public {
+        students.push(Student(nextId, name));
+        nextId++;
+    }
+
+    // READ - Get student record by ID
+    function read(uint id) view public returns (uint, string memory) {
+        for (uint i = 0; i < students.length; i++) {
+            if (students[i].id == id) {
+                return (students[i].id, students[i].name);
+            }
+        }
+    }
+
+    // UPDATE - Update student record
+    function update(uint id, string memory name) public {
+        for (uint i = 0; i < students.length; i++) {
+            if (students[i].id == id) {
+                students[i].name = name;
+            }
+        }
+    }
+
+    // DELETE - Remove student record
+    function remove(uint id) public {
+        delete students[id];
+    }
+
+    // FALLBACK function - allows contract to receive Ether
+    function() external payable {}
+}
